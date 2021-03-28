@@ -4,10 +4,10 @@
 
 # Change version in mathics/version.py
 
-Update `__version__` in `mathics-scanner/version.py`.
+Update `__version__` in `mathicsscanner/version.py`.
 
 
-    $ source mathics-scanner/version.py # to set in POSIX shell
+    $ source mathics_scanner/version.py # to set in POSIX shell
     $ echo $__version__
     $ git commit -m"Get ready for release $__version__" .
 
