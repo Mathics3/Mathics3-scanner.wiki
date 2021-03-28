@@ -39,7 +39,7 @@ Todo: turn this into a script in `admin-tools`
 # Make packages and check
 
     $ (cd ./admin-tools && bash ./make-dist.sh)
-	$ twine check dist/Mathic_Scanner-$__version__*
+	$ twine check dist/Mathics_Scanner-$__version__*
 
 # Release on Github
 
@@ -60,7 +60,7 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/Mathics-Scanner-${__version__}*
+$ twine upload dist/Mathics_Scanner-${__version__}*
 ```
 
 Move uploaded versions to `dist/uploaded`.
