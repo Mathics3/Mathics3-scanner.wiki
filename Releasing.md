@@ -4,7 +4,7 @@
 
 # Change version in mathics/version.py
 
-Update `__version__` in `mathicsscanner/version.py`.
+Update `__version__` in `mathics_scanner/version.py`.
 
 
     $ source mathics_scanner/version.py # to set in POSIX shell
