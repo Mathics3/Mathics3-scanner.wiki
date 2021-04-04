@@ -39,7 +39,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Make packages and check
 
-    $ (cd ./admin-tools && bash ./make-dist.sh)
+        $ ./admin-tools/make-dist.sh)
 	$ twine check dist/Mathics_Scanner-$__version__*
 
 # Release on Github
@@ -51,7 +51,7 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
-    $ pushd /tmp/gittest
+        $ pushd /tmp/gittest
 	$ pip install -e git://github.com/mathics3/mathics-scanner.git@${__version__}#egg=mathics-scanner
         $ (cd /tmp/gittest/src/mathics-scanner/ && make)
 	$ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
