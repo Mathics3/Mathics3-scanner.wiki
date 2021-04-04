@@ -32,6 +32,7 @@ Todo: turn this into a script in `admin-tools`
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.7.9
 	$ pip install -e git://github.com/mathics3/mathics-scanner.git#egg=mathics-scanner
+        $ (cd /tmp/gittest/src/mathics-scanner/ && make)
 	$ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
 	$ pip uninstall mathics-scanner
 	$ popd
@@ -52,8 +53,9 @@ Todo: turn this into a script in `admin-tools`
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
 	$ pip install -e git://github.com/mathics3/mathics-scanner.git@${__version__}#egg=mathics-scanner
+        $ (cd /tmp/gittest/src/mathics-scanner/ && make)
 	$ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
-	$ pip uninstall mathics-scanner
+ 	$ pip uninstall mathics-scanner
 	$ popd
 
 # Upload the release to PyPI
