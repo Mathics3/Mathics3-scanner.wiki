@@ -39,8 +39,9 @@ Todo: turn this into a script in `admin-tools`
 
 # Make packages and check
 
-        $ ./admin-tools/make-dist.sh)
-	$ twine check dist/Mathics_Scanner-$__version__*
+        $ ./admin-tools/check-versions.sh
+        $ ./admin-tools/make-dist.sh
+        $ twine check dist/Mathics_Scanner-$__version__*
 
 # Release on Github
 
