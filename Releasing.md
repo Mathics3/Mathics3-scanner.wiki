@@ -2,6 +2,10 @@
 
     $ git pull
 
+# Check that Mathics isn't broken with this code:
+
+    $ make check-mathics
+
 # Change version in mathics/version.py
 
 Update `__version__` in `mathics_scanner/version.py`.
