@@ -1,3 +1,17 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Get latest sources:](#get-latest-sources)
+- [Check that Mathics isn't broken with this code:](#check-that-mathics-isnt-broken-with-this-code)
+- [Change version in mathics/version.py](#change-version-in-mathicsversionpy)
+- [Update Changes](#update-changes)
+- [Check package from github](#check-package-from-github)
+- [Make packages and check](#make-packages-and-check)
+- [Release on Github](#release-on-github)
+- [Upload the release to PyPI](#upload-the-release-to-pypi)
+- [Post-Release](#post-release)
+
+<!-- markdown-toc end -->
 # Get latest sources:
 
     $ git pull
