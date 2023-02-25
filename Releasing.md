@@ -4,7 +4,9 @@
 - [Get latest sources:](#get-latest-sources)
 - [Check that Mathics isn't broken with this code:](#check-that-mathics-isnt-broken-with-this-code)
 - [Change version in mathics/version.py](#change-version-in-mathicsversionpy)
+- [Make release branch:](#make-release-branch)
 - [Update Changes](#update-changes)
+- [Create PR and check CI on github.](#create-pr-and-check-ci-on-github)
 - [Check package from github](#check-package-from-github)
 - [Make packages and check](#make-packages-and-check)
 - [Release on Github](#release-on-github)
@@ -27,6 +29,10 @@ Update `__version__` in `mathics_scanner/version.py`.
 
     $ source mathics_scanner/version.py # to set in POSIX shell
     $ echo $__version__
+
+# Make release branch:
+
+    $ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__" .
 
 
@@ -39,17 +45,25 @@ Update `CHANGES.rst` from `ChangeLog`.
 
     $ make check
     $ git commit --amend .
-    $ git push   # get CI testing going early
 
 http://rst.ninjs.org/ can be used for checking the RsT.
+
+Go over spelling with codespell.
+
+    $ git push  -u origin HEAD # get CI testing going early
+
+# Create PR and check CI on github.
+
+   $ git checkout master
+   $ git pull origin HEAD
 
 # Check package from github
 
 Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.7.9
-    $ pip install -e git://github.com/mathics3/mathics-scanner.git#egg=mathics-scanner
+    $ pyenv local 3.10.1
+    $ pip install -e git+https://github.com/mathics3/mathics-scanner.git#egg=mathics-scanner
     $ (cd /tmp/gittest/src/mathics-scanner/ && make)
     $ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
     $ pip uninstall mathics-scanner
@@ -71,7 +85,7 @@ Todo: turn this into a script in `admin-tools`
 
     $ git pull # to pull down new tag
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/mathics3/mathics-scanner.git@${__version__}#egg=mathics-scanner
+    $ pip install -e git+https://github.com/mathics3/mathics-scanner.git@${__version__}#egg=mathics-scanner
     $ (cd /tmp/gittest/src/mathics-scanner/ && make)
     $ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
     $ pip uninstall mathics-scanner
