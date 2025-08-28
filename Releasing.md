@@ -2,7 +2,7 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Check that Mathics isn't broken with this code:](#check-that-mathics-isnt-broken-with-this-code)
+- [Check that Mathics3 isn't broken with this code:](#check-that-mathics-isnt-broken-with-this-code)
 - [Change version in mathics/version.py](#change-version-in-mathicsversionpy)
 - [Make release branch:](#make-release-branch)
 - [Update Changes](#update-changes)
@@ -18,7 +18,7 @@
 
     $ git pull
 
-# Check that Mathics isn't broken with this code:
+# Check that Mathics3 isn't broken with this code:
 
     $ make check-mathics
 
