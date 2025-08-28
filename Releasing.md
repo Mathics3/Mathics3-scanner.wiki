@@ -67,8 +67,8 @@ Go over spelling with codespell.
 
 # Create PR and check CI on github.
 
-   $ git checkout master
-   $ git pull origin HEAD
+    $ git checkout master
+    $ git pull origin HEAD
 
 # Check package from github
 
