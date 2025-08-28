@@ -75,10 +75,12 @@ Go over spelling with codespell.
 Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.10.1
+    $ pyenv local 3.13.5  # Not the most recent Python version in a release
     $ pip install -e git+https://github.com/mathics3/mathics-scanner.git#egg=mathics-scanner
     $ (cd /tmp/gittest/src/mathics-scanner/ && make)
     $ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
+    $ mathics3-tokens --version  # see that version number is correct
+    $ echo '\( Rowbox[\\[theta] \+  "2" \)' | mathics3-tokens
     $ pip uninstall mathics-scanner
     $ popd
 
