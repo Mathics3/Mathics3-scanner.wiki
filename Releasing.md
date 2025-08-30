@@ -2,7 +2,7 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Check that Mathics3 isn't broken with this code:](#check-that-mathics-isnt-broken-with-this-code)
+- [Check that Mathics3 isn't broken with this code:](#check-that-mathics3-isnt-broken-with-this-code)
 - [Change version in mathics/version.py](#change-version-in-mathicsversionpy)
 - [Make release branch:](#make-release-branch)
 - [Update Changes](#update-changes)
@@ -17,6 +17,8 @@
 # Get latest sources:
 
     $ git pull
+
+If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories.
 
 # Check that Mathics3 isn't broken with this code:
 
