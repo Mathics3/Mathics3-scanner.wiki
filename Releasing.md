@@ -22,7 +22,7 @@ If we are tracking an API change, check `.github/workflows` to see if we can use
 
 # Check that Mathics3 isn't broken with this code:
 
-    $ make check-mathics
+    $ make check-mathics3
 
 # Change version in mathics/version.py
 
@@ -41,18 +41,26 @@ Update `__version__` in `mathics_scanner/version.py`.
 # Update Changes
 
     $ make ChangeLog
-    $ codespell ChangeLog
+    $ head -n 2200 ChangeLog | codespell -
 
 If ChangeLog has spelling typos, make the corrections and:
 
-    $ cp ChangeLog ChangeLog-spell-corrected
-    $ mv ChangeLog.orig ChangeLog
+    $ mv -v ChangeLog ChangeLog-spell-corrected
+    $ cp -vp ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
+If the diff looks like it captures the corrections::
+
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
     $ make ChangeLog
     $ diff -u ChangeLog ChangeLog-spell-corrected
 
 If the diff looks like it captures the corrections:
 
     $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+	$ make ChangeLog
+
+And see that everything patches fine.
 
 
 Update `CHANGES.rst` from `ChangeLog`.
@@ -63,11 +71,11 @@ Update `CHANGES.rst` from `ChangeLog`.
 
 http://rst.ninjs.org/ can be used for checking the RsT.
 
-Go over spelling with codespell.
-
     $ git push  -u origin HEAD # get CI testing going early
 
-# Create PR and check CI on github.
+# Create GithHub PR and check CI on GitHub.
+
+Create a GitHub pull request. After CI finishes, and PR merged:
 
     $ git checkout master
     $ git pull origin HEAD
@@ -78,25 +86,37 @@ Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
     $ pyenv local 3.13.5  # Not the most recent Python version in a release
-    $ pip install -e git+https://github.com/mathics3/mathics-scanner.git#egg=mathics-scanner
-    $ (cd /tmp/gittest/src/mathics-scanner/ && make)
+    $ pip install -e git+https://github.com/mathics3/Mathics3-scanner.git#egg=Mathics3_scanner
+    $ (cd /tmp/gittest/src/mathics3-scanner/ && make)
     $ python -m mathics_scanner.generate.rl_inputrc inputrc-no-unicode
-    $ mathics3-tokens --version  # see that version number is correct
-    $ echo '\( Rowbox[\\[theta] \+  "2" \)' | mathics3-tokens
-    $ pip uninstall mathics-scanner
+    $ mathics3-codeparser-tokenize --version  # see that version number is correct
+    $ echo '\( Rowbox[\\[theta] \+  "2" \)' | mathics3-codeparser-tokenize
+    $ pip uninstall Mathics3-scanner
     $ popd
 
 # Make packages and check
 
     $ ./admin-tools/check-versions.sh
     $ ./admin-tools/make-dist.sh
-    $ twine check dist/Mathics_Scanner-$__version__*
+    $ twine check dist/Mathics3_scanner-$__version__*
+    $ tar -tf dist/mathics3_scanner-$__version__tar.gz
+
+Try out the tar or the wheel in a separate Python version
+
+    $ cd dist
+    $ pyenv local *not_currenv_python*
+	$ pip install dist/mathics3_scanner-$__version__tar.gz
+	$ cd ..
 
 # Release on Github
 
-Goto https://github.com/mathics3/mathics-scanner/releases/new
+Goto https://github.com/mathics3/Mathics3-scanner/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
+
+https://cloudconvert.com/rst-to-md can be used to change the CHANGES.rst
+section to markdown.
+
 
 Todo: turn this into a script in `admin-tools`
 
@@ -112,10 +132,18 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/Mathics_Scanner-${__version__}*
+$ twine upload dist/mathics3_scanner-${__version__}*
 ```
 
 Move uploaded versions to `dist/uploaded`.
+
+# Test PYPI packages
+
+```bash
+$ cd /tmp/gittest/src/mathics-scanner
+$ pip install Mathics3-scanner
+```
+
 
 # Post-Release
 
