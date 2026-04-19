@@ -101,11 +101,11 @@ Todo: turn this into a script in `admin-tools`
     $ twine check dist/mathics3_scanner-$__version__*
     $ tar -tf dist/mathics3_scanner-$__version__tar.gz
 
-Try out the tar or the wheel in a separate Python version
+Try out the wheel in a separate Python version
 
     $ cd dist
     $ pyenv local *not_currenv_python*
-	$ pip install dist/mathics3_scanner-${__version__}-py3-none-any.whl
+	$ pip install mathics3_scanner-${__version__}-py3-none-any.whl
 	$ cd ..
 
 # Release on Github
