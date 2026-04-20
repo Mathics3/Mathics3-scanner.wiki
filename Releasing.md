@@ -16,32 +16,41 @@
 <!-- markdown-toc end -->
 # Get latest sources:
 
-    $ git pull
+```shell
+$ git pull
+```
 
 If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories.
-
-# Check that Mathics3 isn't broken with this code:
-
-    $ make check-mathics3
 
 # Change version in mathics/version.py
 
 Update `__version__` in `mathics_scanner/version.py`.
 
 
-    $ source mathics_scanner/version.py # to set in POSIX shell
-    $ echo $__version__
+```shell
+$ source mathics_scanner/version.py # to set in POSIX shell
+$ echo $__version__
+```
 
 # Make release branch:
 
-    $ git checkout -b release-$__version__
-    $ git commit -m"Get ready for release $__version__" .
+```shell
+$ git checkout -b release-$__version__
+$ git commit -m"Get ready for release $__version__" .
+```
 
+# Check that Mathics3 isn't broken with this code:
+
+```shell
+$ make check-mathics3
+```
 
 # Update Changes
 
-    $ make ChangeLog
-    $ head -n 2200 ChangeLog | codespell -
+```shell
+$ make ChangeLog
+$ head -n 2200 ChangeLog | codespell -
+```
 
 If ChangeLog has spelling typos, make the corrections and:
 
