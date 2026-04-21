@@ -2,15 +2,16 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Check that Mathics3 isn't broken with this code:](#check-that-mathics3-isnt-broken-with-this-code)
 - [Change version in mathics/version.py](#change-version-in-mathicsversionpy)
 - [Make release branch:](#make-release-branch)
+- [Check that Mathics3 isn't broken with this code:](#check-that-mathics3-isnt-broken-with-this-code)
 - [Update Changes](#update-changes)
-- [Create PR and check CI on github.](#create-pr-and-check-ci-on-github)
+- [Create GithHub PR and check CI on GitHub.](#create-githhub-pr-and-check-ci-on-github)
 - [Check package from github](#check-package-from-github)
 - [Make packages and check](#make-packages-and-check)
 - [Release on Github](#release-on-github)
 - [Upload the release to PyPI](#upload-the-release-to-pypi)
+- [Test PYPI packages](#test-pypi-packages)
 - [Post-Release](#post-release)
 
 <!-- markdown-toc end -->
